@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literacy Explorer - Master Text Types & WPM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        .font-serif-fancy {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col text-slate-800">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md flex items-center justify-center">
+                        <i class="fa-solid fa-book-open text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-slate-900 tracking-tight">Literacy<span class="text-indigo-600">Explorer</span></span>
+                        <p class="text-xs text-slate-500 font-medium">Interactive Reading Academy</p>
+                    </div>
+                </div>
+                <!-- Desktop Nav Tabs -->
+                <nav class="hidden md:flex space-x-1 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="switchTab('explanations')" id="tab-btn-explanations" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-slate-900 shadow-sm">
+                        <i class="fa-solid fa-graduation-cap mr-2 text-indigo-600"></i>Text Types Guide
+                    </button>
+                    <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-circle-question mr-2 text-indigo-600"></i>Identify Game
+                    </button>
+                    <button onclick="switchTab('wpm')" id="tab-btn-wpm" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-stopwatch mr-2 text-indigo-600"></i>WPM & Gist Timer
+                    </button>
+                </nav>
+                <!-- Mobile Score / Helper -->
+                <div class="flex items-center space-x-2">
+                    <span class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1.5 rounded-full font-bold border border-emerald-200 flex items-center">
+                        <i class="fa-solid fa-fire mr-1 text-amber-500 animate-pulse"></i> Streak: <span id="streak-counter" class="ml-1">0</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Bottom/Top Tab Bar -->
+        <div class="md:hidden flex justify-around bg-slate-100 p-1.5 border-t border-slate-200">
+            <button onclick="switchTab('explanations')" id="mob-tab-btn-explanations" class="mob-tab-btn flex-1 flex flex-col items-center py-1 text-xs font-semibold rounded-lg transition-all text-indigo-600 bg-white shadow-sm">
+                <i class="fa-solid fa-graduation-cap text-base mb-0.5"></i>Guide
+            </button>
+            <button onclick="switchTab('practice')" id="mob-tab-btn-practice" class="mob-tab-btn flex-1 flex flex-col items-center py-1 text-xs font-semibold rounded-lg transition-all text-slate-600">
+                <i class="fa-solid fa-circle-question text-base mb-0.5"></i>Identify
+            </button>
+            <button onclick="switchTab('wpm')" id="mob-tab-btn-wpm" class="mob-tab-btn flex-1 flex flex-col items-center py-1 text-xs font-semibold rounded-lg transition-all text-slate-600">
+                <i class="fa-solid fa-stopwatch text-base mb-0.5"></i>WPM & Gist
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- ======================================= -->
+        <!-- TAB 1: EXPLANATION CARDS                -->
+        <!-- ======================================= -->
+        <section id="tab-explanations" class="tab-content block space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2 mb-4">
+                <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full">Educational Toolkit</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl">Mastering the Four Text Types</h1>
+                <p class="text-slate-600">Authors write with distinct intentions. Explore the definitions, linguistic signs, and interactive examples below to learn to classify any text instantly!</p>
+            </div>
+
+            <!-- Grid of 4 Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Informative Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+                    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-4 text-white flex justify-between items-center">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-white/20 p-2 rounded-lg"><i class="fa-solid fa-circle-info text-xl"></i></div>
+                            <h3 class="font-bold text-lg">Informative Text</h3>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">To Explain</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <p class="text-sm text-slate-600 leading-relaxed font-semibold">Purpose: To educate, instruct, define, or explain factual subjects using objective logic and references.</p>
+                            
+                            <div class="space-y-1.5">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Key Indicators</h4>
+                                <ul class="grid grid-cols-2 gap-1 text-xs font-medium text-slate-700">
+                                    <li><i class="fa-solid fa-check text-blue-500 mr-1.5"></i>Statistics & Dates</li>
+                                    <li><i class="fa-solid fa-check text-blue-500 mr-1.5"></i>Neutral Voice</li>
+                                    <li><i class="fa-solid fa-check text-blue-500 mr-1.5"></i>Scientific Terms</li>
+                                    <li><i class="fa-solid fa-check text-blue-500 mr-1.5"></i>Logical steps</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest block mb-1">Snippet Example</span>
+                                <p class="text-xs italic text-slate-600 font-serif-fancy">"Water is a chemical compound consisting of two hydrogen atoms bound to a single oxygen atom. Covering approximately 71% of Earth's crust, it is vital to all known forms of biological life."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Descriptive Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+                    <div class="bg-gradient-to-r from-amber-500 to-orange-600 p-4 text-white flex justify-between items-center">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-white/20 p-2 rounded-lg"><i class="fa-solid fa-palette text-xl"></i></div>
+                            <h3 class="font-bold text-lg">Descriptive Text</h3>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">To Paint with Words</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <p class="text-sm text-slate-600 leading-relaxed font-semibold">Purpose: To build a rich sensory image in the reader's head, focusing on details of touch, sight, taste, sound, or scent.</p>
+                            
+                            <div class="space-y-1.5">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Key Indicators</h4>
+                                <ul class="grid grid-cols-2 gap-1 text-xs font-medium text-slate-700">
+                                    <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>Vivid Adjectives</li>
+                                    <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>Sensory Language</li>
+                                    <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>Similes & Metaphors</li>
+                                    <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>Focal Immersion</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-widest block mb-1">Snippet Example</span>
+                                <p class="text-xs italic text-slate-600 font-serif-fancy">"The crimson sun dipped beneath the jagged edge of the horizon, casting amber rays that warmed the salty sea breeze and glazed the damp, sparkling sand."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narrative Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+                    <div class="bg-gradient-to-r from-emerald-500 to-teal-600 p-4 text-white flex justify-between items-center">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-white/20 p-2 rounded-lg"><i class="fa-solid fa-book text-xl"></i></div>
+                            <h3 class="font-bold text-lg">Narrative Text</h3>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">To Tell a Story</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <p class="text-sm text-slate-600 leading-relaxed font-semibold">Purpose: To recount a sequence of real or fictional events, featuring characters, plot, setting, and chronological action.</p>
+                            
+                            <div class="space-y-1.5">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Key Indicators</h4>
+                                <ul class="grid grid-cols-2 gap-1 text-xs font-medium text-slate-700">
+                                    <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Action Verbs</li>
+                                    <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Dialogue & Speech</li>
+                                    <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Chronological cues</li>
+                                    <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Conflict/Climax</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest block mb-1">Snippet Example</span>
+                                <p class="text-xs italic text-slate-600 font-serif-fancy">"She unlocked the creaky oak door and gasped. There sat her lost cat, purring and holding a small envelope in its collar. Slowly, she reached down to open it."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Persuasive Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+                    <div class="bg-gradient-to-r from-rose-500 to-pink-600 p-4 text-white flex justify-between items-center">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-white/20 p-2 rounded-lg"><i class="fa-solid fa-bullhorn text-xl"></i></div>
+                            <h3 class="font-bold text-lg">Persuasive Text</h3>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">To Convince</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <p class="text-sm text-slate-600 leading-relaxed font-semibold">Purpose: To sway the reader's beliefs, opinions, or behaviors to align with the author's argument or call to action.</p>
+                            
+                            <div class="space-y-1.5">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Key Indicators</h4>
+                                <ul class="grid grid-cols-2 gap-1 text-xs font-medium text-slate-700">
+                                    <li><i class="fa-solid fa-check text-rose-500 mr-1.5"></i>Call to Action</li>
+                                    <li><i class="fa-solid fa-check text-rose-500 mr-1.5"></i>Rhetorical questions</li>
+                                    <li><i class="fa-solid fa-check text-rose-500 mr-1.5"></i>Strong/Emotive verbs</li>
+                                    <li><i class="fa-solid fa-check text-rose-500 mr-1.5"></i>Bias or Opinions</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-[10px] font-bold text-rose-600 uppercase tracking-widest block mb-1">Snippet Example</span>
+                                <p class="text-xs italic text-slate-600 font-serif-fancy">"Our planet is choked with plastic waste. We must act immediately to ban single-use bottles! Sign our petition today to make a stand for tomorrow."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Start Call to Action -->
+            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 mt-8">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-indigo-600 text-white p-3 rounded-full hidden sm:block"><i class="fa-solid fa-bolt text-lg"></i></div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-lg">Ready to test your knowledge?</h4>
+                        <p class="text-sm text-slate-600">Switch to the Identify Game tab to train with graded passages spanning A1 to B2 difficulty.</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('practice')" class="w-full md:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all duration-150 whitespace-nowrap">
+                    Go to Game <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ======================================= -->
+        <!-- TAB 2: IDENTIFY GAME                    -->
+        <!-- ======================================= -->
+        <section id="tab-practice" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left Control & Passage Panel -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Interactive Test</span>
+                                <h2 class="text-xl font-extrabold text-slate-900">What is the Type of this Text?</h2>
+                            </div>
+                            <!-- Level Selectors -->
+                            <div class="flex items-center bg-slate-100 p-1 rounded-xl">
+                                <button onclick="selectLevel('A1')" id="lvl-btn-A1" class="lvl-btn px-3 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-slate-950 shadow-sm">A1</button>
+                                <button onclick="selectLevel('A2')" id="lvl-btn-A2" class="lvl-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">A2</button>
+                                <button onclick="selectLevel('B1')" id="lvl-btn-B1" class="lvl-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">B1</button>
+                                <button onclick="selectLevel('B2')" id="lvl-btn-B2" class="lvl-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">B2</button>
+                            </div>
+                        </div>
+
+                        <!-- Reading Passage Card -->
+                        <div class="relative bg-slate-50 border border-slate-100 rounded-xl p-6 min-h-[160px] flex flex-col justify-center">
+                            <div class="absolute top-3 left-3 flex items-center space-x-1.5">
+                                <span class="bg-slate-200 text-slate-700 text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase" id="practice-current-level">Level A1</span>
+                            </div>
+                            <blockquote class="font-serif-fancy text-lg sm:text-xl text-slate-800 leading-relaxed text-center italic mt-4" id="practice-passage">
+                                "Passage loading..."
+                            </blockquote>
+                        </div>
+
+                        <!-- Answer Choice Options (4 Buttons Grid) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="choice-buttons-container">
+                            <button onclick="checkAnswer('informative')" class="choice-btn group border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-indigo-50 p-4 rounded-xl text-left transition-all duration-150 flex items-center space-x-3">
+                                <div class="bg-blue-100 text-blue-700 group-hover:bg-indigo-600 group-hover:text-white p-2.5 rounded-lg transition-colors"><i class="fa-solid fa-circle-info text-sm"></i></div>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">Informative</div>
+                                    <div class="text-[11px] text-slate-500">Delivering facts & information</div>
+                                </div>
+                            </button>
+                            <button onclick="checkAnswer('descriptive')" class="choice-btn group border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-indigo-50 p-4 rounded-xl text-left transition-all duration-150 flex items-center space-x-3">
+                                <div class="bg-amber-100 text-amber-700 group-hover:bg-indigo-600 group-hover:text-white p-2.5 rounded-lg transition-colors"><i class="fa-solid fa-palette text-sm"></i></div>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">Descriptive</div>
+                                    <div class="text-[11px] text-slate-500">Detailed imagery & senses</div>
+                                </div>
+                            </button>
+                            <button onclick="checkAnswer('narrative')" class="choice-btn group border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-indigo-50 p-4 rounded-xl text-left transition-all duration-150 flex items-center space-x-3">
+                                <div class="bg-emerald-100 text-emerald-700 group-hover:bg-indigo-600 group-hover:text-white p-2.5 rounded-lg transition-colors"><i class="fa-solid fa-book text-sm"></i></div>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">Narrative</div>
+                                    <div class="text-[11px] text-slate-500">Telling structured stories</div>
+                                </div>
+                            </button>
+                            <button onclick="checkAnswer('persuasive')" class="choice-btn group border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-indigo-50 p-4 rounded-xl text-left transition-all duration-150 flex items-center space-x-3">
+                                <div class="bg-rose-100 text-rose-700 group-hover:bg-indigo-600 group-hover:text-white p-2.5 rounded-lg transition-colors"><i class="fa-solid fa-bullhorn text-sm"></i></div>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">Persuasive</div>
+                                    <div class="text-[11px] text-slate-500">Convincing / Argumentative</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Feedback Panel (Hidden initially) -->
+                        <div id="feedback-panel" class="hidden rounded-xl border p-5 transition-all">
+                            <div class="flex items-start space-x-3">
+                                <div id="feedback-icon-container" class="p-2 rounded-lg text-white">
+                                    <i id="feedback-icon" class="fa-solid"></i>
+                                </div>
+                                <div class="space-y-1 flex-1">
+                                    <h4 id="feedback-heading" class="font-bold text-base"></h4>
+                                    <p id="feedback-message" class="text-sm text-slate-600"></p>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-end">
+                                <button onclick="nextPassage()" class="bg-slate-900 text-white hover:bg-slate-800 font-bold py-2 px-5 rounded-lg text-xs transition shadow">
+                                    Next Text <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Scoreboard & Info Sidebar -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- Session Stats Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <h3 class="font-bold text-slate-900 text-lg">Performance Tracker</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl text-center border border-slate-100">
+                                <span class="text-xs text-slate-400 font-semibold block">Correct answers</span>
+                                <span id="correct-count" class="text-2xl font-extrabold text-indigo-600">0</span>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl text-center border border-slate-100">
+                                <span class="text-xs text-slate-400 font-semibold block">Total played</span>
+                                <span id="total-count" class="text-2xl font-extrabold text-slate-700">0</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold text-slate-500">
+                                <span>Accuracy Rate</span>
+                                <span id="accuracy-percent">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div id="accuracy-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <button onclick="resetStats()" class="w-full py-2.5 text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 rounded-lg transition-colors flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-rotate-right mr-1.5"></i> Reset Stats
+                        </button>
+                    </div>
+
+                    <!-- Level Breakdown Tip Card -->
+                    <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-6 space-y-4 shadow-sm">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-exclamation text-amber-400"></i>
+                            <h4 class="font-bold text-sm uppercase tracking-wider">Level Guide</h4>
+                        </div>
+                        <ul class="space-y-3 text-xs text-slate-300">
+                            <li><strong class="text-white">A1 (Beginner):</strong> Uses basic pronouns, simplified phrases, and high-frequency visual words.</li>
+                            <li><strong class="text-white">A2 (Elementary):</strong> Incorporates simple conjunctions, everyday habits, and clear focus.</li>
+                            <li><strong class="text-white">B1 (Intermediate):</strong> Includes varied tenses, structured opinions, and linking words.</li>
+                            <li><strong class="text-white">B2 (Upper-Intermediate):</strong> Demands analytical comprehension of abstracts, idioms, and logical reasoning.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ======================================= -->
+        <!-- TAB 3: WORDS PER MINUTE (WPM) & GIST    -->
+        <!-- ======================================= -->
+        <section id="tab-wpm" class="tab-content hidden space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full">Speed & Comprehension</span>
+                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl">WPM & Gist Analysis</h1>
+                <p class="text-slate-600">Train your reading pace! Select a specialized passage, click start, read thoroughly, and test your understanding at the end.</p>
+            </div>
+
+            <!-- Selection controls -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <!-- Select Text Type -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Passage Theme</label>
+                    <select id="wpm-theme-select" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                        <option value="tech">Informative: Quantum Computing Explained</option>
+                        <option value="nature">Descriptive: The Whispering Rainforest</option>
+                        <option value="space">Narrative: Flight of Apollo's Ghost</option>
+                        <option value="energy">Persuasive: The Green Transition Dilemma</option>
+                    </select>
+                </div>
+                <!-- Select Complexity Level -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Target Complexity</label>
+                    <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl">
+                        <button onclick="selectWpmLevel('A1')" id="wpm-lvl-A1" class="wpm-lvl-btn text-xs font-bold py-1.5 rounded-lg transition-all text-slate-600">A1</button>
+                        <button onclick="selectWpmLevel('A2')" id="wpm-lvl-A2" class="wpm-lvl-btn text-xs font-bold py-1.5 rounded-lg transition-all text-slate-600">A2</button>
+                        <button onclick="selectWpmLevel('B1')" id="wpm-lvl-B1" class="wpm-lvl-btn text-xs font-bold py-1.5 rounded-lg transition-all bg-white text-slate-900 shadow-sm">B1</button>
+                        <button onclick="selectWpmLevel('B2')" id="wpm-lvl-B2" class="wpm-lvl-btn text-xs font-bold py-1.5 rounded-lg transition-all text-slate-600">B2</button>
+                    </div>
+                </div>
+                <!-- Word count indicator & stats -->
+                <div class="flex items-center justify-between md:justify-around bg-slate-50 border border-slate-100 p-3 rounded-xl">
+                    <div class="text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Word Count</span>
+                        <span id="wpm-word-count" class="text-lg font-bold text-indigo-600">0 words</span>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div class="text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Estimated Time</span>
+                        <span id="wpm-est-time" class="text-lg font-bold text-indigo-600">-- secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Arena Container -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                <!-- Interactive Action Overlay / Play cover -->
+                <div id="wpm-cover" class="absolute inset-0 bg-slate-100/90 backdrop-blur-md z-30 flex flex-col justify-center items-center p-6 text-center transition-all duration-300">
+                    <div class="max-w-md space-y-4">
+                        <div class="bg-indigo-600 text-white w-14 h-14 rounded-full flex items-center justify-center mx-auto shadow-lg animate-bounce">
+                            <i class="fa-solid fa-play text-xl ml-1"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Are you ready to begin reading?</h3>
+                        <p class="text-xs text-slate-500">The content will unblur, and the timer will track your elapsed reading speed. Click "Finished Reading" the second you reach the end.</p>
+                        <button onclick="startWpmTest()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow transition-colors">
+                            Start Timer & Read
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Active Passage Block -->
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <span class="text-xs font-bold text-slate-500 tracking-wider">TIMER ACTIVE: <span id="wpm-running-timer" class="text-indigo-600">0s</span></span>
+                        </div>
+                        <button onclick="stopWpmTest()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-2 px-4 rounded-xl text-xs shadow-md flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Finished Reading!</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Passage Text -->
+                    <div id="wpm-reading-text" class="font-serif-fancy text-lg sm:text-xl text-slate-700 leading-relaxed max-w-4xl mx-auto py-4 select-none">
+                        <!-- Instantiated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-400">
+        <p>© 2026 LiteracyExplorer Academy. Built to sharpen reading comprehensibility offline with instant visual and audio reinforcement.</p>
+    </footer>
+
+    <!-- ======================================= -->
+    <!-- COMPREHENSION / WPM POP-UP MODAL        -->
+    <!-- ======================================= -->
+    <div id="wpm-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Modal Background overlay -->
+            <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="closeWpmModal()"></div>
+
+            <!-- Trick centered layout alignment -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Panel wrapper -->
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full">
+                <!-- Header design with success indicators -->
+                <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 p-6 text-white flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-white/20 p-2.5 rounded-xl"><i class="fa-solid fa-graduation-cap text-lg"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Reading Speed Stopped</h3>
+                            <p class="text-xs text-indigo-200">Excellent pace! Analyze your results below.</p>
+                        </div>
+                    </div>
+                    <button onclick="closeWpmModal()" class="text-white/60 hover:text-white transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Statistics visual metrics grid -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl text-center">
+                            <span class="text-xs text-slate-400 font-bold block uppercase tracking-wider">Your Speed</span>
+                            <span id="modal-wpm-score" class="text-3xl font-extrabold text-indigo-600">--</span>
+                            <span class="text-[10px] text-slate-400 font-bold block uppercase">Words / Min</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl text-center">
+                            <span class="text-xs text-slate-400 font-bold block uppercase tracking-wider">Time Taken</span>
+                            <span id="modal-seconds-score" class="text-3xl font-extrabold text-slate-700">--</span>
+                            <span class="text-[10px] text-slate-400 font-bold block uppercase">Seconds</span>
+                        </div>
+                    </div>
+
+                    <!-- Reading level indicator text evaluation -->
+                    <div class="p-4 bg-indigo-50/50 border border-indigo-100 rounded-xl flex items-center space-x-3">
+                        <div class="text-indigo-600 text-lg"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <p class="text-xs text-slate-700 font-medium leading-relaxed" id="wpm-rating-text">
+                            You're reading in the average sweet spot! Let's verify comprehension next to secure accuracy.
+                        </p>
+                    </div>
+
+                    <!-- Gist Question Form Section -->
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Check understanding</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Select the primary "gist" or central argument of the text:</h4>
+                        </div>
+                        
+                        <!-- Answers choices Radio Panel -->
+                        <div id="wpm-modal-options" class="space-y-2">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Answer feedback panel within modal -->
+                    <div id="wpm-modal-feedback" class="hidden rounded-xl p-4 border text-xs">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <!-- Submission / Modal footer button -->
+                    <div class="flex justify-end pt-2 border-t border-slate-100">
+                        <button id="wpm-modal-submit-btn" onclick="submitWpmGistAnswer()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-6 rounded-xl text-sm shadow transition">
+                            Submit Comprehension Answer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT APPLICATION CORE LOGIC                 -->
+    <!-- ================================================= -->
+    <script>
+        // WEB AUDIO API Sound Generator Synthesis
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioCtx;
+        }
+
+        // Synthesize a pleasant victory chime chord
+        function playVictorySound() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                // Perfect major triad chord (C4, E4, G4, C5)
+                const freqs = [261.63, 329.63, 392.00, 523.25];
+                freqs.forEach((freq, index) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc.type = 'triangle';
+                    osc.frequency.value = freq;
+                    
+                    // Stagger start times slightly for a rich arpeggio chime
+                    const noteStart = now + (index * 0.08);
+                    
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.2, noteStart + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.8);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(noteStart);
+                    osc.stop(noteStart + 0.9);
+                });
+            } catch (e) {
+                console.log("Audio not supported yet or context blocked: " + e);
+            }
+        }
+
+        // Synthesize an educational low buzzing mistake sound
+        function playBuzzerSound() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.type = 'sawtooth';
+                // Low pitch sliding down slightly
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.linearRampToValueAtTime(100, now + 0.35);
+                
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start(now);
+                osc.stop(now + 0.36);
+            } catch (e) {
+                console.log("Audio context issue: " + e);
+            }
+        }
+
+        // STATIC DATABASES
+        // Tab 2 Database: Identification game passages categorized by Level and Type
+        const practiceDatabase = {
+            A1: [
+                {
+                    text: "The sun is yellow. It is very big. It is hot. It helps plants grow. Plants need sun and water to live.",
+                    type: "informative",
+                    explanation: "This text lists clear facts about the sun and plants using simple sentences without telling a story or describing deep sensory details."
+                },
+                {
+                    text: "My room is very blue. I have a tiny white bed. There is a soft wool rug. The window is shiny and bright.",
+                    type: "descriptive",
+                    explanation: "It uses colors and sensory words ('blue', 'tiny', 'white', 'soft wool', 'shiny', 'bright') to paint a visual picture of a bedroom."
+                },
+                {
+                    text: "Leo walked to the dark forest. He found an old key. He opened a small wooden box. Inside was a tiny golden ring.",
+                    type: "narrative",
+                    explanation: "This tells a brief chronological story with a character (Leo), setting (dark forest), and sequential actions."
+                },
+                {
+                    text: "You must eat green apples every morning! They are the best fruit for you. Go buy some apples right now!",
+                    type: "persuasive",
+                    explanation: "This uses strong words ('must', 'best') and directly commands the reader to do something, trying to convince them to buy apples."
+                }
+            ],
+            A2: [
+                {
+                    text: "Lions live in Africa and parts of India. They are carnivores, which means they only eat meat. They live in large groups called prides.",
+                    type: "informative",
+                    explanation: "This gives real facts about lion geography, diets, and social behaviors in clear, educational sentences."
+                },
+                {
+                    text: "The old library was quiet. The air smelled of old paper and wood dust. Warm yellow lamplight shined on the rows of books.",
+                    type: "descriptive",
+                    explanation: "It builds a vivid scene focusing on specific quietness, scent ('old paper and wood dust'), and visual light."
+                },
+                {
+                    text: "One rainy afternoon, Sarah missed the bus. She had to walk home. On her way, she met a kind postman who offered her an umbrella.",
+                    type: "narrative",
+                    explanation: "It follows a narrative arc with a problem (missing the bus), a journey, and an encounter with another character."
+                },
+                {
+                    text: "Reading books is much better than watching television. Television makes your brain lazy. You should turn off the TV and read a book tonight!",
+                    type: "persuasive",
+                    explanation: "It presents an opinionated comparison to convince the reader that books are better, followed by a direct call to action."
+                }
+            ],
+            B1: [
+                {
+                    text: "Solar panels convert sunlight into electricity through a process called the photovoltaic effect. When light hits the silicon cells, it knocks electrons free, creating an electric current.",
+                    type: "informative",
+                    explanation: "This explains a technical scientific process in detail, using structured facts and standard terminology without opinion."
+                },
+                {
+                    text: "The mountain peak was wrapped in a thick blanket of pale fog. Frost clung to the pine needles like tiny diamonds, and the cold wind whistled through the silent valleys.",
+                    type: "descriptive",
+                    explanation: "It describes a natural scene with figurative language ('blanket of pale fog', 'like tiny diamonds') and sensory details of wind and temperature."
+                },
+                {
+                    text: "Arthur had worked at the bank for ten years when he suddenly decided to leave. He packed his things, walked out without saying goodbye, and booked a one-way flight to Tokyo.",
+                    type: "narrative",
+                    explanation: "It details a character's major life decision and actions in chronological order, forming a brief story."
+                },
+                {
+                    text: "Plastic pollution is destroying our beautiful oceans. If we do not ban single-use water bottles today, future generations will inherit a dead planet. Make the right choice and sign the petition.",
+                    type: "persuasive",
+                    explanation: "It uses strong, emotional arguments ('destroying our beautiful oceans', 'dead planet') to persuade the reader to support a ban and sign a petition."
+                }
+            ],
+            B2: [
+                {
+                    text: "The theory of cognitive dissonance suggests that individuals experience psychological discomfort when holding conflicting beliefs. To reduce this tension, people often change their attitudes or rationalize actions.",
+                    type: "informative",
+                    explanation: "This presents psychological theory and factual explanation using professional, objective language."
+                },
+                {
+                    text: "The antique shop was a labyrinth of memories. Sunlight sliced through dusty shutter slats, illuminating dancing particles and casting sharp shadows across tarnished brass instruments and velvet armchairs.",
+                    type: "descriptive",
+                    explanation: "It uses sophisticated vocabulary ('labyrinth', 'sliced through dusty shutter slats') to paint a detailed picture of light, shadow, and texture."
+                },
+                {
+                    text: "After months of careful preparations, Clara finally stood at the podium. As the applause died down, she took a deep breath, remembered her mentor's final words of advice, and opened her speech.",
+                    type: "narrative",
+                    explanation: "It captures a suspenseful moment of action and internal thoughts, presenting a structured storyline."
+                },
+                {
+                    text: "Governments must immediately tax carbon emissions at higher rates. To argue that green technology alone will solve the climate crisis is a dangerous illusion. Immediate financial penalties are the only effective catalyst.",
+                    type: "persuasive",
+                    explanation: "It establishes a highly argumentative stance on policy ('must immediately tax', 'dangerous illusion'), aiming to convince readers of a specific regulatory approach."
+                }
+            ]
+        };
+
+        // Tab 3 Database: WPM Passages, Levels, and Gist Questions
+        const wpmDatabase = {
+            tech: {
+                title: "Quantum Computing Explained",
+                A1: {
+                    text: "Computers are fast. They use bits. A bit is a 0 or a 1. New computers use qubits. Qubits are super. They can do many things at the same time. This helps scientists solve big math puzzles very fast. We will see them soon.",
+                    wordCount: 46,
+                    question: "What is the main idea of this text?",
+                    options: [
+                        { text: "Computers use super qubits to do math very fast.", isCorrect: true },
+                        { text: "Old computers are better than new ones.", isCorrect: false },
+                        { text: "Scientists do not like computers.", isCorrect: false }
+                    ],
+                    gistExplanation: "The text explains how new computers use super qubits to solve math problems very fast."
+                },
+                A2: {
+                    text: "Normal computers use bits to store data. These bits can only be a 0 or a 1. However, quantum computers use qubits. Qubits can be both 0 and 1 at the exact same time. This special trick is called superposition. Because of this, quantum computers can work on millions of calculations simultaneously. They will help us design new medicines and calculate complex weather models.",
+                    wordCount: 68,
+                    question: "What is the primary function of quantum computers according to the passage?",
+                    options: [
+                        { text: "To play video games much faster than old consoles.", isCorrect: false },
+                        { text: "To perform multiple calculations at once using qubits.", isCorrect: true },
+                        { text: "To replace all laptops next year.", isCorrect: false }
+                    ],
+                    gistExplanation: "It highlights how quantum computers utilize qubits to perform millions of calculations at the same time."
+                },
+                B1: {
+                    text: "While traditional computers rely on classical bits representing either a zero or a one, quantum computing introduces qubits. Through a phenomenon called superposition, qubits can exist in multiple states simultaneously. This allows quantum systems to process vast amounts of complex data at unprecedented speeds. Scientists hope to harness this computational power to simulate molecular behaviors, optimize financial systems, and crack complex cryptography codes that would take standard supercomputers thousands of years to calculate.",
+                    wordCount: 78,
+                    question: "Which option best summarizes the core theme of this B1 passage?",
+                    options: [
+                        { text: "The slow decline of traditional supercomputers in research labs.", isCorrect: false },
+                        { text: "How superposition allows qubits to dramatically speed up complex problem-solving.", isCorrect: true },
+                        { text: "The dangerous security threats posed by quantum cryptography.", isCorrect: false }
+                    ],
+                    gistExplanation: "The passage centers on explaining how superposition enables quantum systems to solve complex problems extremely fast."
+                },
+                B2: {
+                    text: "The paradigm shift of quantum computing lies in replacing classical binary architecture with quantum mechanics. Standard computers operate on bits constrained to definite binary states of zero or one. Conversely, quantum processors utilize qubits that exploit superposition and entanglement. Superposition permits a qubit to evaluate multiple states at once, while entanglement links qubits in ways that exponentially expand processing potential. This technological leap promises to revolutionize pharmaceutical design, advanced logistics, and complex machine learning, though challenges in error correction remain a significant hurdle to mainstream deployment.",
+                    wordCount: 88,
+                    question: "What is the author's primary perspective on the transition to quantum computing?",
+                    options: [
+                        { text: "It is a promising technological leap driven by quantum mechanics, despite engineering challenges like error correction.", isCorrect: true },
+                        { text: "It is an overhyped scientific concept that will likely never see physical integration.", isCorrect: false },
+                        { text: "It will instantly replace personal computing devices worldwide within the next few months.", isCorrect: false }
+                    ],
+                    gistExplanation: "The author outlines the revolutionary benefits of quantum computing (superposition/entanglement) while noting that error correction hurdles still remain."
+                }
+            },
+            nature: {
+                title: "The Whispering Rainforest",
+                A1: {
+                    text: "The forest is green. It is full of tall trees. Monkeys jump in the trees. Birds sing sweet songs. The air is warm and wet. A small river runs slowly over gray rocks. It is a peaceful place.",
+                    wordCount: 41,
+                    question: "What does this passage describe?",
+                    options: [
+                        { text: "A dry and cold desert.", isCorrect: false },
+                        { text: "A peaceful, green forest with trees and animals.", isCorrect: true },
+                        { text: "A busy city street.", isCorrect: false }
+                    ],
+                    gistExplanation: "The text describes a quiet, natural forest setting filled with green plants and animals."
+                },
+                A2: {
+                    text: "Deep inside the rainforest, everything is full of life. Giant emerald ferns cover the damp soil. Bright blue butterflies fly through the moist air, moving from flower to flower. High above, noisy parrots call out to each other. The smell of wet earth and tropical flowers fills the air. It feels like an ancient, magical world where human cities do not exist.",
+                    wordCount: 66,
+                    question: "What is the main focus of this A2 description?",
+                    options: [
+                        { text: "The problems of cutting down trees.", isCorrect: false },
+                        { text: "The sensory sights, sounds, and smells of a living rainforest.", isCorrect: true },
+                        { text: "A scientific classification of tropical butterflies.", isCorrect: false }
+                    ],
+                    gistExplanation: "The passage uses descriptive, sensory details to bring the lively atmosphere of the rainforest to life."
+                },
+                B1: {
+                    text: "The rainforest canopy acts as a dense, living roof, filtering the sunlight into soft shafts of emerald gold. Below, the humid air hangs heavy, perfumed with the sweet scent of blooming orchids and decaying moss. Velvet frogs cling silently to broad leaves, while a distant waterfall provides a rhythmic background rumble. Every layer of this vast ecosystem is crowded with biological treasures, showcasing nature's unmatched talent for design and texture.",
+                    wordCount: 75,
+                    question: "What is the primary impression the author wants to leave on the reader?",
+                    options: [
+                        { text: "That the rainforest is a dangerous place filled with poisonous frogs.", isCorrect: false },
+                        { text: "That the rainforest is an intricate, beautifully layered sensory environment.", isCorrect: true },
+                        { text: "That waterfalls are the most important part of the ecosystem.", isCorrect: false }
+                    ],
+                    gistExplanation: "The description focuses on the vibrant beauty, layered texture, and sensory details of the rainforest environment."
+                },
+                B2: {
+                    text: "Venturing into the equatorial rainforest is an immersion into a sensory symphony. The air is incredibly thick, saturated with moisture and the rich, organic aroma of fertile decay. Overhead, the ancient canopy weaves a tight ceiling of foliage, permitting only sporadic needles of gold light to puncture the dim, humid underworld. From this twilight floor to the towering emergent treetops, a complex architecture of life thrives, characterized by creeping vines, vibrant flora, and the continuous chattering of hidden wildlife.",
+                    wordCount: 81,
+                    question: "What is the main goal of this B2 passage?",
+                    options: [
+                        { text: "To advocate for economic logging rights in the jungle.", isCorrect: false },
+                        { text: "To evoke the rich, atmospheric complexity of an equatorial rainforest.", isCorrect: true },
+                        { text: "To detail the life cycles of tropical insects.", isCorrect: false }
+                    ],
+                    gistExplanation: "The author uses sophisticated vocabulary to evoke the humid atmosphere, sights, and organic complexity of the jungle."
+                }
+            },
+            space: {
+                title: "Flight of Apollo's Ghost",
+                A1: {
+                    text: "Max is an astronaut. He flew his rocket to space. Suddenly, a red light flashed on the screen. Max was scared. He turned a big wheel. The ship stopped shaking. He smiled and said, 'That was close!'",
+                    wordCount: 38,
+                    question: "What is the story about?",
+                    options: [
+                        { text: "An astronaut who fixed a problem on his rocket.", isCorrect: true },
+                        { text: "A boy who went to a science museum.", isCorrect: false },
+                        { text: "A rocket that crashed into the moon.", isCorrect: false }
+                    ],
+                    gistExplanation: "This is a short narrative story about Max the astronaut resolving a sudden crisis in space."
+                },
+                A2: {
+                    text: "The rocket ship Apollo's Ghost was floating near Mars. Captain Miller looked out the glass window. Suddenly, the main computer shut down. The lights went black. Miller had to act quickly. He grabbed a manual flashlight and ran down the narrow hallway to the engine room. He pulled the emergency backup lever just in time, and the lights came back to life.",
+                    wordCount: 66,
+                    question: "What is the climax/turning point of the story?",
+                    options: [
+                        { text: "When Captain Miller looked at Mars through the window.", isCorrect: false },
+                        { text: "When Captain Miller pulled the emergency lever to restore power.", isCorrect: true },
+                        { text: "When the ship landed safely on a new planet.", isCorrect: false }
+                    ],
+                    gistExplanation: "The action peaks when the captain runs to the engine room and pulls the emergency lever to save the power."
+                },
+                B1: {
+                    text: "The navigation systems of Apollo's Ghost beeped erratically as the vessel approached the asteroid field. Commander Vance gripped the steering joystick, her knuckles turning white. 'Hold on tight,' she warned the crew. A massive boulder of ice scraped against the outer metal hull, producing a terrifying screech. With a brilliant maneuver, she swung the thrusters to full capacity, darting through a tiny gap between the rocks and escaping into the clear void of deep space.",
+                    wordCount: 79,
+                    question: "Which statement best captures the plot of the B1 passage?",
+                    options: [
+                        { text: "The crew decides to land on an asteroid to collect water ice.", isCorrect: false },
+                        { text: "Commander Vance skillfully steers her spaceship through a dangerous asteroid field.", isCorrect: true },
+                        { text: "The spaceship is destroyed after failing to avoid space debris.", isCorrect: false }
+                    ],
+                    gistExplanation: "The narrative describes Commander Vance's successful and tense steering maneuver to save her ship from asteroids."
+                },
+                B2: {
+                    text: "Steering the research vessel Apollo's Ghost through the volatile atmosphere of Jupiter's moon required absolute precision. Dr. Aris monitored the fluctuating gravitational pull as radiation levels spiked on his instruments. Suddenly, an atmospheric thermal pocket sucked the ship downward, sending unsecured gadgets crashing across the cabin floor. Refusing to succumb to panic, Aris overrode the automated piloting AI, manually engaging the secondary thrusters. The ship groaned, stabilized, and finally climbed back into the serene, silent vacuum of orbit.",
+                    wordCount: 82,
+                    question: "How does the narrative resolve the central conflict?",
+                    options: [
+                        { text: "The automated AI pilot corrects the falling trajectory.", isCorrect: false },
+                        { text: "Dr. Aris overrides the AI and manually uses secondary thrusters to save the ship.", isCorrect: true },
+                        { text: "The crew is forced to evacuate the ship using escape pods.", isCorrect: false }
+                    ],
+                    gistExplanation: "The conflict is resolved when Dr. Aris takes manual control over the AI to stabilize the ship."
+                }
+            },
+            energy: {
+                title: "The Green Transition Dilemma",
+                A1: {
+                    text: "We must use solar energy. Coal is bad for our air. Clean energy is good for our kids. We should build solar panels on every house. Let us save our warm Earth today!",
+                    wordCount: 34,
+                    question: "What is the author trying to persuade you to do?",
+                    options: [
+                        { text: "Buy more coal for heating.", isCorrect: false },
+                        { text: "Support and use clean solar energy.", isCorrect: true },
+                        { text: "Build bigger and taller houses.", isCorrect: false }
+                    ],
+                    gistExplanation: "The author is pleading for the adoption of clean solar energy over coal."
+                },
+                A2: {
+                    text: "It is time to stop burning coal and gas. These fuels fill our skies with thick, toxic smoke that harms our lungs and heats our climate. Renewable options like wind and solar power are now cheaper and cleaner than ever before. We must demand that our local leaders invest in clean power grids. Do not wait for tomorrow—join the green movement now!",
+                    wordCount: 68,
+                    question: "What argument does the author use to support clean energy?",
+                    options: [
+                        { text: "Renewable energy is now cheaper, cleaner, and healthier than coal and gas.", isCorrect: true },
+                        { text: "Fossil fuels are becoming impossible to find on Earth.", isCorrect: false },
+                        { text: "Solar panels make rooftops look much prettier.", isCorrect: false }
+                    ],
+                    gistExplanation: "The author argues that renewable energy is cheap and clean, urging readers to demand transition from local leaders."
+                },
+                B1: {
+                    text: "Transitioning to fully renewable energy is not just a moral choice; it is an economic necessity. Critics claim that updating our electricity grids is too expensive, yet they ignore the astronomical healthcare and environmental costs of fossil fuels. By investing in local wind farms and battery storage today, we can create millions of high-paying jobs while securing clean air. We must act decisively and stop delaying our green future for the sake of corporate oil profits.",
+                    wordCount: 81,
+                    question: "What is the primary rhetorical goal of this B1 argument?",
+                    options: [
+                        { text: "To explain the chemical process of battery storage.", isCorrect: false },
+                        { text: "To convince the reader that green energy transition is an urgent economic and health necessity.", isCorrect: true },
+                        { text: "To prove that wind farms do not create jobs.", isCorrect: false }
+                    ],
+                    gistExplanation: "The author aims to persuade the reader that transitioning to green energy makes moral and economic sense."
+                },
+                B2: {
+                    text: "The hesitation to embrace a total green energy transition is a failure of political imagination. Opponents argue that solar and wind are too intermittent to support industrial economies, but modern grid battery integration renders this excuse obsolete. Continued subsidization of fossil fuels is a reckless gamble with our global climate stability. We must hold our legislators accountable, eliminate fossil fuel tax breaks, and demand a state-funded green infrastructure initiative before ecological tipping points are crossed.",
+                    wordCount: 81,
+                    question: "Which of the following best captures the B2 persuasive thesis?",
+                    options: [
+                        { text: "Legislators are doing a fantastic job balancing green energy with oil subsidies.", isCorrect: false },
+                        { text: "We must eliminate fossil fuel subsidies and demand immediate green infrastructure funding to save the climate.", isCorrect: true },
+                        { text: "Intermittency remains an impossible problem for wind and solar energy.", isCorrect: false }
+                    ],
+                    gistExplanation: "The author powerfully argues for holding politicians accountable, cutting fossil fuel subsidies, and funding green infrastructures immediately."
+                }
+            }
+        };
+
+        // APPLICATION STATE VARIABLES
+        let currentTab = 'explanations';
+        let currentLevel = 'A1';
+        let currentWpmLevel = 'B1';
+        let currentWpmTheme = 'tech';
+        
+        // Tab 2 practice state
+        let currentPassageIndex = 0;
+        let scoreCorrect = 0;
+        let scoreTotal = 0;
+        let scoreStreak = 0;
+        let answeredCurrent = false;
+
+        // Tab 3 WPM state
+        let wpmStartTime = null;
+        let wpmEndTime = null;
+        let wpmInterval = null;
+        let testRunning = false;
+
+        // INIT & ONLOAD Setup
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load initial content
+            loadPracticePassage();
+            updateWpmMetrics();
+            
+            // Connect selects & inputs
+            document.getElementById('wpm-theme-select').addEventListener('change', (e) => {
+                currentWpmTheme = e.target.value;
+                updateWpmMetrics();
+            });
+        });
+
+        // TAB NAVIGATION UTILITY
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Hide all tab sections
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            });
+            // Show target section
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('block');
+
+            // Update Desktop Nav Button states
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+            const activeDesktopBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                activeDesktopBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+            }
+
+            // Update Mobile Nav Button states
+            document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+                btn.classList.remove('text-indigo-600', 'bg-white', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeMobileBtn = document.getElementById(`mob-tab-btn-${tabId}`);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.add('text-indigo-600', 'bg-white', 'shadow-sm');
+                activeMobileBtn.classList.remove('text-slate-600');
+            }
+
+            // Reset WPM running states if navigating away
+            if (tabId !== 'wpm' && testRunning) {
+                cancelWpmTest();
+            }
+        }
+
+        // ==========================================
+        // TAB 2: IDENTIFY GAME LOGIC                
+        // ==========================================
+        function selectLevel(levelCode) {
+            currentLevel = levelCode;
+            
+            // Style active level button
+            document.querySelectorAll('.lvl-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-950', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+                btn.classList.remove('font-bold');
+                btn.classList.add('font-semibold');
+            });
+            const activeBtn = document.getElementById(`lvl-btn-${levelCode}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-slate-950', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+                activeBtn.classList.add('font-bold');
+            }
+
+            // Refresh game content
+            currentPassageIndex = 0;
+            loadPracticePassage();
+        }
+
+        function loadPracticePassage() {
+            // Reset question state
+            answeredCurrent = false;
+            document.getElementById('feedback-panel').classList.add('hidden');
+            
+            // Reset option button stylings back to default state
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.disabled = false;
+                btn.className = "choice-btn group border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-indigo-50 p-4 rounded-xl text-left transition-all duration-150 flex items-center space-x-3";
+            });
+
+            // Get database passages
+            const passages = practiceDatabase[currentLevel];
+            // Loop array indices securely
+            if (currentPassageIndex >= passages.length) {
+                currentPassageIndex = 0; 
+            }
+            const passageObj = passages[currentPassageIndex];
+
+            // Inject text
+            document.getElementById('practice-passage').innerText = `"${passageObj.text}"`;
+            document.getElementById('practice-current-level').innerText = `Level ${currentLevel}`;
+        }
+
+        function checkAnswer(selectedType) {
+            if (answeredCurrent) return; // Prevent double answering
+            answeredCurrent = true;
+
+            const passages = practiceDatabase[currentLevel];
+            const correctType = passages[currentPassageIndex].type;
+            const explanation = passages[currentPassageIndex].explanation;
+
+            // Stop other choice buttons
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIconContainer = document.getElementById('feedback-icon-container');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackHeading = document.getElementById('feedback-heading');
+            const feedbackMessage = document.getElementById('feedback-message');
+
+            scoreTotal++;
+
+            if (selectedType === correctType) {
+                // Correct Answer
+                scoreCorrect++;
+                scoreStreak++;
+                playVictorySound();
+                triggerConfetti();
+
+                // Style panel
+                feedbackPanel.className = "rounded-xl border border-emerald-200 bg-emerald-50/50 p-5 transition-all mt-4";
+                feedbackIconContainer.className = "p-2.5 rounded-lg bg-emerald-600 text-white";
+                feedbackIcon.className = "fa-solid fa-circle-check";
+                feedbackHeading.innerText = "Correct! Outstanding Work!";
+                feedbackHeading.className = "font-bold text-emerald-800 text-base";
+                feedbackMessage.innerText = explanation;
+
+            } else {
+                // Wrong Answer
+                scoreStreak = 0; // Reset streak
+                playBuzzerSound();
+
+                // Style panel
+                feedbackPanel.className = "rounded-xl border border-rose-200 bg-rose-50/50 p-5 transition-all mt-4";
+                feedbackIconContainer.className = "p-2.5 rounded-lg bg-rose-600 text-white";
+                feedbackIcon.className = "fa-solid fa-circle-xmark";
+                feedbackHeading.innerText = `Incorrect Answer! (It was ${correctType.charAt(0).toUpperCase() + correctType.slice(1)})`;
+                feedbackHeading.className = "font-bold text-rose-800 text-base";
+                feedbackMessage.innerText = explanation;
+            }
+
+            // Update UI trackers
+            document.getElementById('streak-counter').innerText = scoreStreak;
+            document.getElementById('correct-count').innerText = scoreCorrect;
+            document.getElementById('total-count').innerText = scoreTotal;
+
+            const accuracy = Math.round((scoreCorrect / scoreTotal) * 100);
+            document.getElementById('accuracy-percent').innerText = `${accuracy}%`;
+            document.getElementById('accuracy-bar').style.width = `${accuracy}%`;
+
+            feedbackPanel.classList.remove('hidden');
+        }
+
+        function nextPassage() {
+            // Increment index and cycle back to start if finished
+            currentPassageIndex = (currentPassageIndex + 1) % practiceDatabase[currentLevel].length;
+            loadPracticePassage();
+        }
+
+        function resetStats() {
+            scoreCorrect = 0;
+            scoreTotal = 0;
+            scoreStreak = 0;
+            document.getElementById('streak-counter').innerText = "0";
+            document.getElementById('correct-count').innerText = "0";
+            document.getElementById('total-count').innerText = "0";
+            document.getElementById('accuracy-percent').innerText = "0%";
+            document.getElementById('accuracy-bar').style.width = "0%";
+            nextPassage();
+        }
+
+        // Confetti implementation
+        function triggerConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+
+        // ==========================================
+        // TAB 3: WORDS PER MINUTE (WPM) & GIST LOGIC
+        // ==========================================
+        function selectWpmLevel(levelCode) {
+            if (testRunning) {
+                if(!confirm("Changing level will cancel your current active reading timer. Proceed?")) return;
+                cancelWpmTest();
+            }
+            currentWpmLevel = levelCode;
+            
+            // Highlight Level Buttons
+            document.querySelectorAll('.wpm-lvl-btn').forEach(btn => {
+                btn.className = "wpm-lvl-btn text-xs font-bold py-1.5 rounded-lg transition-all text-slate-600";
+            });
+            const activeBtn = document.getElementById(`wpm-lvl-${levelCode}`);
+            if (activeBtn) {
+                activeBtn.className = "wpm-lvl-btn text-xs font-bold py-1.5 rounded-lg transition-all bg-white text-slate-900 shadow-sm";
+            }
+
+            updateWpmMetrics();
+        }
+
+        function updateWpmMetrics() {
+            const passageObj = wpmDatabase[currentWpmTheme][currentWpmLevel];
+            document.getElementById('wpm-word-count').innerText = `${passageObj.wordCount} words`;
+            
+            // Standard reading speed estimation is ~180-220 wpm. Let's compute average seconds:
+            const estSeconds = Math.max(3, Math.round((passageObj.wordCount / 200) * 60));
+            document.getElementById('wpm-est-time').innerText = `~${estSeconds} secs`;
+
+            // Prep standard display text with blur or overlay ready
+            const textContainer = document.getElementById('wpm-reading-text');
+            textContainer.innerText = passageObj.text;
+            textContainer.className = "font-serif-fancy text-lg sm:text-xl text-slate-700 leading-relaxed max-w-4xl mx-auto py-4 select-none blur-sm transition-all duration-300";
+            
+            // Make cover overlay visible
+            document.getElementById('wpm-cover').classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('wpm-cover').classList.add('block');
+        }
+
+        function startWpmTest() {
+            testRunning = true;
+            wpmStartTime = new Date();
+            
+            // Unblur content
+            document.getElementById('wpm-reading-text').classList.remove('blur-sm');
+            // Hide Cover Overlay
+            document.getElementById('wpm-cover').classList.add('opacity-0', 'pointer-events-none');
+
+            // Start Live visual stopwatch ticker
+            let elapsedSec = 0;
+            const timerText = document.getElementById('wpm-running-timer');
+            timerText.innerText = "0s";
+            clearInterval(wpmInterval);
+            wpmInterval = setInterval(() => {
+                elapsedSec++;
+                timerText.innerText = `${elapsedSec}s`;
+            }, 1000);
+        }
+
+        function cancelWpmTest() {
+            testRunning = false;
+            clearInterval(wpmInterval);
+            document.getElementById('wpm-running-timer').innerText = "0s";
+            updateWpmMetrics();
+        }
+
+        function stopWpmTest() {
+            if (!testRunning) return;
+            testRunning = false;
+            wpmEndTime = new Date();
+            clearInterval(wpmInterval);
+
+            const elapsedMilliseconds = wpmEndTime - wpmStartTime;
+            const elapsedSeconds = Math.max(1, Math.round(elapsedMilliseconds / 1000));
+            const passageObj = wpmDatabase[currentWpmTheme][currentWpmLevel];
+            
+            // Calculate WPM: (wordCount / minutes)
+            const minutes = elapsedSeconds / 60;
+            const wpm = Math.round(passageObj.wordCount / minutes);
+
+            // Populate Modal Statistics
+            document.getElementById('modal-wpm-score').innerText = wpm;
+            document.getElementById('modal-seconds-score').innerText = elapsedSeconds;
+
+            // Classify reading speed feedback
+            let speedEval = "";
+            if (wpm < 120) {
+                speedEval = "You took your time to read deliberately. Slow and structured reading is amazing for high-difficulty technical texts!";
+            } else if (wpm >= 120 && wpm <= 220) {
+                speedEval = "Fantastic reading speed! You are sitting right inside the ideal average sweet spot for reading complex texts naturally.";
+            } else {
+                speedEval = "Wow, incredibly fast! You are in the top-tier speed bracket. Let's make sure your comprehension matches this lightning-fast speed!";
+            }
+            document.getElementById('wpm-rating-text').innerHTML = `<span class="font-bold text-slate-900 block mb-0.5">Speed Evaluation:</span> ${speedEval}`;
+
+            // Populate Modal Gist Question
+            const optionsContainer = document.getElementById('wpm-modal-options');
+            optionsContainer.innerHTML = ""; // clear
+            
+            passageObj.options.forEach((opt, idx) => {
+                const optId = `wpm-opt-${idx}`;
+                const div = document.createElement('div');
+                div.className = "flex items-center space-x-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-200 hover:bg-indigo-50/40 transition cursor-pointer";
+                div.onclick = () => {
+                    document.getElementById(optId).checked = true;
+                };
+                div.innerHTML = `
+                    <input type="radio" id="${optId}" name="wpm-gist" value="${idx}" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
+                    <label for="${optId}" class="text-xs text-slate-700 font-semibold cursor-pointer select-none flex-1">${opt.text}</label>
+                `;
+                optionsContainer.appendChild(div);
+            });
+
+            // Reset modal feedback panel
+            const modalFeedback = document.getElementById('wpm-modal-feedback');
+            modalFeedback.className = "hidden rounded-xl p-4 border text-xs";
+            modalFeedback.innerHTML = "";
+            
+            // Show submit button in case it was hidden
+            document.getElementById('wpm-modal-submit-btn').classList.remove('hidden');
+
+            // Open Modal
+            document.getElementById('wpm-modal').classList.remove('hidden');
+        }
+
+        function submitWpmGistAnswer() {
+            const selectedOption = document.querySelector('input[name="wpm-gist"]:checked');
+            if (!selectedOption) {
+                alert("Please select an answer to check your comprehension!");
+                return;
+            }
+
+            const chosenIdx = parseInt(selectedOption.value);
+            const passageObj = wpmDatabase[currentWpmTheme][currentWpmLevel];
+            const isCorrect = passageObj.options[chosenIdx].isCorrect;
+
+            const modalFeedback = document.getElementById('wpm-modal-feedback');
+            modalFeedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                playVictorySound();
+                triggerConfetti();
+                modalFeedback.className = "rounded-xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs space-y-1";
+                modalFeedback.innerHTML = `
+                    <strong class="text-sm block flex items-center"><i class="fa-solid fa-circle-check mr-1.5 text-emerald-600 text-base"></i> Perfect Comprehension!</strong>
+                    <p>${passageObj.gistExplanation}</p>
+                `;
+                // Add bonus to score
+                scoreStreak++;
+                scoreCorrect++;
+                scoreTotal++;
+                document.getElementById('streak-counter').innerText = scoreStreak;
+                document.getElementById('correct-count').innerText = scoreCorrect;
+                document.getElementById('total-count').innerText = scoreTotal;
+            } else {
+                playBuzzerSound();
+                modalFeedback.className = "rounded-xl p-4 border border-rose-200 bg-rose-50 text-rose-800 text-xs space-y-1";
+                modalFeedback.innerHTML = `
+                    <strong class="text-sm block flex items-center"><i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-600 text-base"></i> Misunderstood the Gist</strong>
+                    <p class="font-medium">The correct answer was: "${passageObj.options.find(o => o.isCorrect).text}"</p>
+                    <p class="mt-1 opacity-90">${passageObj.gistExplanation}</p>
+                `;
+                // Add to tracker as miss
+                scoreStreak = 0;
+                scoreTotal++;
+                document.getElementById('streak-counter').innerText = "0";
+                document.getElementById('correct-count').innerText = scoreCorrect;
+                document.getElementById('total-count').innerText = scoreTotal;
+            }
+
+            // Hide the submit button to avoid double submits
+            document.getElementById('wpm-modal-submit-btn').classList.add('hidden');
+        }
+
+        function closeWpmModal() {
+            document.getElementById('wpm-modal').classList.add('hidden');
+            // Clean up timers & reset coverage
+            cancelWpmTest();
+        }
+    </script>
+</body>
+</html>
